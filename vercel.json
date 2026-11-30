@@ -1,3 +1,11 @@
 {
-  "buildCommand": "cp ./*סופי* index.html && sed -n '/^.. VERCEL BUILD/,/^.. END BUILD/p' index.html | node"
+  "framework": null,
+  "outputDirectory": "public",
+  "buildCommand": "node -e \"for (const key of ['TURSO_DATABASE_URL','TURSO_AUTH_TOKEN','HENLEV_STAFF_PASSWORD','HENLEV_RESET_PASSWORD']) if (!process.env[key]) throw Error('Missing Vercel variable: ' + key)\"",
+  "rewrites": [
+    {
+      "source": "/api/:route*",
+      "destination": "/api/vote-service?__route=:route*"
+    }
+  ]
 }
