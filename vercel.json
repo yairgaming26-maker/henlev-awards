@@ -1,0 +1,3 @@
+{
+  "buildCommand": "sed -n '/^.. VERCEL BUILD/,/^.. END BUILD/p' index.html | node"
+}
